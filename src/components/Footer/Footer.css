@@ -1,0 +1,131 @@
+/* ──────────────────────────────────────────
+   FOOTER (IMPACTFUL, CINEMATIC)
+────────────────────────────────────────── */
+.footer {
+  background: rgba(5, 5, 10, 0.35);
+  backdrop-filter: blur(4px);
+  border-top: 1px solid var(--clr-border);
+  padding: 8rem 0 0;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 2rem 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+/* ── CTA Title ── */
+.footer-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.footer-cta-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--clr-text-main);
+  text-transform: uppercase;
+}
+
+.footer-mail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--ff-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #000;
+  background: var(--grad-accent);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(0, 245, 255, 0.3);
+}
+
+.footer-mail-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 245, 255, 0.4);
+}
+
+.mail-icon {
+  margin-top: -2px;
+}
+
+/* ── Socials ── */
+.footer-socials {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-social-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 1px solid var(--clr-border-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-text-muted);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.footer-social-icon:hover {
+  color: var(--clr-accent);
+  border-color: var(--clr-accent);
+  background: rgba(0, 245, 255, 0.05);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+  transform: translateY(-6px);
+}
+
+/* ── Bottom Bar ── */
+.footer-bottom {
+  border-top: 1px solid var(--clr-border);
+  padding: 2.5rem 1rem;
+  background: transparent;
+}
+
+.footer-copy {
+  font-family: var(--ff-mono);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.15em;
+}
+
+.footer-copy strong {
+  color: var(--clr-text-main);
+  opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .footer {
+    padding: 6rem 0 0;
+  }
+  
+  .footer-inner {
+    padding: 0 1.5rem 4rem;
+    gap: 2.5rem;
+  }
+  
+  .footer-cta {
+    gap: 2rem;
+  }
+  
+  .footer-mail-btn {
+    font-size: 0.95rem;
+    padding: 0.85rem 2rem;
+  }
+}

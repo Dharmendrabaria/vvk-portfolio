@@ -1,0 +1,104 @@
+/* ── Preloader Shell ── */
+.vb-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Radial background glow ── */
+.vb-bg-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0, 229, 255, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(125, 108, 255, 0.04) 0%, transparent 60%);
+  animation: glowPulse 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes glowPulse {
+  0%   { opacity: 0.6; }
+  100% { opacity: 1;   }
+}
+
+/* ── Cinematic light beams ── */
+.vb-beam {
+  position: absolute;
+  top: -20%;
+  width: 1px;
+  height: 140%;
+  background: linear-gradient(to bottom, transparent, rgba(0, 229, 255, 0.08), transparent);
+  pointer-events: none;
+  animation: beamFlicker 6s ease-in-out infinite alternate;
+}
+
+.vb-beam--left  { left: 30%;  transform: rotate(-12deg); animation-delay: 0s;   }
+.vb-beam--right { right: 30%; transform: rotate(12deg);  animation-delay: 1.5s; }
+
+@keyframes beamFlicker {
+  0%   { opacity: 0.4; }
+  100% { opacity: 1;   }
+}
+
+/* ── Stage: centred content ── */
+.vb-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── Name title ── */
+.vb-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.8rem, 5.5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Word wrapper — keeps inline-flex so letters stay on one line */
+.vb-word { display: inline-flex; }
+.vb-word span { display: inline-block; }
+
+/* Space between VIVEK and BARAIYA */
+.vb-name-space {
+  display: inline-block;
+  width: 0.35em;
+}
+
+/* ── Glowing divider ── */
+.vb-divider {
+  width: 100%;
+  max-width: 420px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00e5ff 30%, #7d6cff 70%, transparent);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+  transform-origin: left center;
+  margin: 1rem 0;
+}
+
+/* ── Tagline ── */
+.vb-subtitle {
+  font-family: var(--ff-mono, 'JetBrains Mono', monospace);
+  font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+  font-weight: 400;
+  color: rgba(0, 229, 255, 0.85);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+}

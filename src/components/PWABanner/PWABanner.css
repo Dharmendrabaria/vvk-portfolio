@@ -1,0 +1,71 @@
+.pwa-banner {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--clr-bg-3);
+  border: 1px solid rgba(0,229,255,0.25);
+  border-radius: var(--r-xl);
+  padding: 1rem 1.25rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.7), 0 0 30px rgba(0,229,255,0.1);
+  min-width: 320px;
+  max-width: 90vw;
+}
+
+.pwa-logo { flex-shrink: 0; }
+
+.pwa-text strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--clr-white);
+  font-weight: 600;
+}
+.pwa-text p {
+  font-size: 0.75rem;
+  color: var(--clr-muted);
+  margin-top: 1px;
+}
+
+.pwa-btns {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.pwa-install-btn {
+  padding: 0.4rem 1rem;
+  background: var(--grad-accent);
+  color: var(--clr-bg);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: var(--r-full);
+  transition: opacity 0.2s;
+  cursor: pointer;
+  border: none;
+}
+.pwa-install-btn:hover { opacity: 0.85; }
+
+.pwa-dismiss-btn {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  color: var(--clr-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+}
+.pwa-dismiss-btn:hover { color: var(--clr-white); }
+
+@media (max-width: 480px) {
+  .pwa-banner {
+    left: 1rem;
+    right: 1rem;
+    min-width: unset;
+    transform: none;
+  }
+}

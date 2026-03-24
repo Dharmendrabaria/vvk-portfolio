@@ -1,0 +1,29 @@
+{
+  "name": "Vivek Baraiya — Cinematic Video Editor",
+  "short_name": "Vivek VB",
+  "description": "Professional Video Editor & Motion Designer — Crafting Stories Through Cinema",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "orientation": "portrait-primary",
+  "categories": ["portfolio", "creative"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "View Work",  "url": "/#work",    "description": "See portfolio" },
+    { "name": "Contact",   "url": "/#contact",  "description": "Get in touch"  }
+  ]
+}
