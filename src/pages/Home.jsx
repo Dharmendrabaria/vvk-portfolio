@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import Preloader from '../components/Preloader/Preloader';
@@ -20,6 +20,34 @@ import BottomNav from '../components/BottomNav/BottomNav';
 
 const Home = () => {
   const [loaded, setLoaded] = useState(false);
+  const lenisRef = useRef(null);
+
+  useEffect(() => {
+    if (!loaded) return;
+
+    // Only enable Lenis on non-touch (desktop) devices
+    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (isTouch) return; // Use native scroll on mobile (faster on iOS/Android)
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smooth: true,
+      smoothTouch: false,
+    });
+    lenisRef.current = lenis;
+
+    const raf = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, [loaded]);
 
   return (
     <>

@@ -137,13 +137,13 @@
   .about-grid {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 3rem;
+    gap: 2.5rem;
   }
 
   .about-card {
     margin: 0 auto;
-    width: 240px;
-    height: 240px;
+    width: min(280px, 85vw);
+    height: min(320px, 100vw);
   }
 
   .skills-grid {
@@ -157,13 +157,24 @@
   }
 
   .about-exp-badge {
-    right: calc(50% - 130px);
+    right: calc(50% - 100px);
   }
 }
 
 @media (max-width: 480px) {
+  .about-card {
+    width: min(240px, 80vw);
+    height: min(280px, 90vw);
+  }
   .about-exp-badge {
     right: 0;
     bottom: -12px;
+    padding: 1rem 1.5rem;
+  }
+  .exp-num {
+    font-size: 1.3rem;
+  }
+  .about-intro {
+    font-size: 1rem;
   }
 }

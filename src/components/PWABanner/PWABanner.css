@@ -6,66 +6,97 @@
   z-index: 800;
   display: flex;
   align-items: center;
-  gap: 1rem;
-  background: var(--clr-bg-3);
-  border: 1px solid rgba(0,229,255,0.25);
-  border-radius: var(--r-xl);
-  padding: 1rem 1.25rem;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.7), 0 0 30px rgba(0,229,255,0.1);
-  min-width: 320px;
-  max-width: 90vw;
+  gap: 0.85rem;
+  background: rgba(15, 15, 20, 0.95);
+  border: 1px solid rgba(0,229,255,0.3);
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.7), 0 0 30px rgba(0,229,255,0.12);
+  min-width: 300px;
+  max-width: min(440px, 92vw);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
 }
 
 .pwa-logo { flex-shrink: 0; }
 
+.pwa-text {
+  flex: 1;
+  min-width: 0;
+}
 .pwa-text strong {
   display: block;
-  font-size: 0.9rem;
-  color: var(--clr-white);
-  font-weight: 600;
+  font-size: 0.88rem;
+  color: #ffffff;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .pwa-text p {
-  font-size: 0.75rem;
-  color: var(--clr-muted);
-  margin-top: 1px;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.55);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pwa-btns {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.4rem;
   margin-left: auto;
   flex-shrink: 0;
 }
 
 .pwa-install-btn {
-  padding: 0.4rem 1rem;
+  padding: 0.4rem 0.9rem;
   background: var(--grad-accent);
-  color: var(--clr-bg);
+  color: #000;
   font-size: 0.78rem;
   font-weight: 700;
-  border-radius: var(--r-full);
+  border-radius: 999px;
   transition: opacity 0.2s;
   cursor: pointer;
   border: none;
+  white-space: nowrap;
 }
 .pwa-install-btn:hover { opacity: 0.85; }
 
 .pwa-dismiss-btn {
-  padding: 0.4rem 0.6rem;
-  font-size: 0.9rem;
-  color: var(--clr-muted);
+  padding: 0.4rem 0.55rem;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
   cursor: pointer;
   transition: color 0.2s;
   background: none;
   border: none;
+  line-height: 1;
 }
-.pwa-dismiss-btn:hover { color: var(--clr-white); }
+.pwa-dismiss-btn:hover { color: #fff; }
+
+@media (max-width: 768px) {
+  .pwa-banner {
+    /* Sit above the bottom nav on mobile */
+    bottom: calc(64px + 0.75rem);
+  }
+}
 
 @media (max-width: 480px) {
   .pwa-banner {
-    left: 1rem;
-    right: 1rem;
+    left: 0.75rem;
+    right: 0.75rem;
     min-width: unset;
     transform: none;
+    max-width: unset;
+    gap: 0.6rem;
+    padding: 0.8rem 0.9rem;
+  }
+  .pwa-text strong {
+    font-size: 0.82rem;
+  }
+  .pwa-text p {
+    font-size: 0.68rem;
   }
 }
+

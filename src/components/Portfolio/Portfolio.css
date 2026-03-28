@@ -43,8 +43,8 @@
 /* Grid */
 .port-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
+  gap: 2rem;
 }
 
 /* Card */
@@ -183,5 +183,14 @@
 @media (max-width: 600px) {
   .port-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .filter-btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.75rem;
+  }
+  .port-filters {
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
   }
 }

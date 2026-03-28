@@ -15,14 +15,14 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0, 229, 255, 0.06) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(125, 108, 255, 0.04) 0%, transparent 60%);
-  animation: glowPulse 4s ease-in-out infinite alternate;
+    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 229, 255, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(125, 108, 255, 0.05) 0%, transparent 60%);
+  animation: glowPulse 3s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
 @keyframes glowPulse {
-  0%   { opacity: 0.6; }
+  0%   { opacity: 0.5; }
   100% { opacity: 1;   }
 }
 
@@ -32,16 +32,16 @@
   top: -20%;
   width: 1px;
   height: 140%;
-  background: linear-gradient(to bottom, transparent, rgba(0, 229, 255, 0.08), transparent);
+  background: linear-gradient(to bottom, transparent, rgba(0, 229, 255, 0.1), transparent);
   pointer-events: none;
-  animation: beamFlicker 6s ease-in-out infinite alternate;
+  animation: beamFlicker 5s ease-in-out infinite alternate;
 }
 
 .vb-beam--left  { left: 30%;  transform: rotate(-12deg); animation-delay: 0s;   }
-.vb-beam--right { right: 30%; transform: rotate(12deg);  animation-delay: 1.5s; }
+.vb-beam--right { right: 30%; transform: rotate(12deg);  animation-delay: 1.2s; }
 
 @keyframes beamFlicker {
-  0%   { opacity: 0.4; }
+  0%   { opacity: 0.3; }
   100% { opacity: 1;   }
 }
 
@@ -53,21 +53,26 @@
   flex-direction: column;
   align-items: center;
   gap: 0;
+  padding: 0 1.5rem;
+  width: 100%;
+  max-width: 600px;
 }
 
 /* ── Name title ── */
 .vb-title {
   font-family: 'Outfit', sans-serif;
-  font-size: clamp(1.8rem, 5.5vw, 4rem);
+  font-size: clamp(2.2rem, 10vw, 5rem);
   font-weight: 800;
-  letter-spacing: 0.35em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   margin: 0 0 0.5rem 0;
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0;
   color: #fff;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.2), 0 0 60px rgba(0, 229, 255, 0.1);
 }
 
 /* Word wrapper — keeps inline-flex so letters stay on one line */
@@ -77,28 +82,46 @@
 /* Space between VIVEK and BARAIYA */
 .vb-name-space {
   display: inline-block;
-  width: 0.35em;
+  width: 0.3em;
 }
 
 /* ── Glowing divider ── */
 .vb-divider {
   width: 100%;
-  max-width: 420px;
+  max-width: 380px;
   height: 1px;
   background: linear-gradient(90deg, transparent, #00e5ff 30%, #7d6cff 70%, transparent);
-  box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.5);
   transform-origin: left center;
-  margin: 1rem 0;
+  margin: 1.2rem 0;
 }
 
 /* ── Tagline ── */
 .vb-subtitle {
   font-family: var(--ff-mono, 'JetBrains Mono', monospace);
-  font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+  font-size: clamp(0.6rem, 2.5vw, 0.8rem);
   font-weight: 400;
   color: rgba(0, 229, 255, 0.85);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   margin: 0;
-  text-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+  text-align: center;
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+/* ── Bottom progress shimmer ── */
+.vb-preloader::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, #00e5ff 50%, #7d6cff 80%, transparent 100%);
+  animation: progressSlide 1.4s ease-in-out forwards;
+}
+
+@keyframes progressSlide {
+  0%   { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
 }
