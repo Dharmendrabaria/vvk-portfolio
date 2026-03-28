@@ -4,14 +4,14 @@ import { RiZoomInLine, RiCloseLine } from 'react-icons/ri';
 import './Designs.css';
 
 const DESIGNS = [
-  { id: 1, type: 'Thumbnail', title: 'Viral Youtube Header', span: 'col-2 row-2', src: 'https://images.unsplash.com/photo-1614850523296-d8c1af93d400?w=1000&q=80' },
-  { id: 2, type: 'Poster',    title: 'Minimalist Film Poster', span: 'col-1 row-2', src: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&q=80' },
-  { id: 3, type: 'Social',    title: 'Brand Identity Concept', span: 'col-1 row-1', src: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80' },
-  { id: 4, type: 'Thumbnail', title: 'Tech Review Graphics',   span: 'col-1 row-1', src: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80' },
-  { id: 5, type: 'Poster',    title: 'Podcast Art Design',     span: 'col-2 row-1', src: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=1000&q=80' },
-  { id: 6, type: 'Social',    title: 'Marketing Ad Banner',    span: 'col-1 row-1', src: 'https://images.unsplash.com/photo-1557838923-2985c318be48?w=800&q=80' },
-  { id: 7, type: 'Creative',  title: 'Futuristic VFX Board',   span: 'col-1 row-2', src: 'https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=800&q=80' },
-  { id: 8, type: 'Poster',    title: 'Concert Visual Post',    span: 'col-2 row-1', src: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1000&q=80' },
+  { id: 1, type: 'Thumbnail', title: 'Viral Youtube Header',    span: 'col-2 row-2', src: 'https://picsum.photos/seed/cinema1/1000/700'  },
+  { id: 2, type: 'Poster',    title: 'Minimalist Film Poster',  span: 'col-1 row-2', src: 'https://picsum.photos/seed/film2/600/850'      },
+  { id: 3, type: 'Social',    title: 'Brand Identity Concept',  span: 'col-1 row-1', src: 'https://picsum.photos/seed/brand3/600/450'     },
+  { id: 4, type: 'Thumbnail', title: 'Tech Review Graphics',    span: 'col-1 row-1', src: 'https://picsum.photos/seed/tech4/600/450'      },
+  { id: 5, type: 'Poster',    title: 'Podcast Art Design',      span: 'col-2 row-1', src: 'https://picsum.photos/seed/podcast5/1000/450'  },
+  { id: 6, type: 'Social',    title: 'Marketing Ad Banner',     span: 'col-1 row-1', src: 'https://picsum.photos/seed/ads6/600/450'       },
+  { id: 7, type: 'Creative',  title: 'Futuristic VFX Board',    span: 'col-1 row-2', src: 'https://picsum.photos/seed/vfx7/600/850'       },
+  { id: 8, type: 'Poster',    title: 'Concert Visual Post',     span: 'col-2 row-1', src: 'https://picsum.photos/seed/concert8/1000/450'  },
 ];
 
 const Designs = () => {

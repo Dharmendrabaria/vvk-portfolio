@@ -7,22 +7,22 @@ const CONTACT_LINKS = [
   {
     icon: <RiMailLine size={22} />,
     label: 'Email',
-    value: 'vivekbaraiya@gmail.com',
-    href: 'mailto:vivekbaraiya@gmail.com',
+    value: 'vivekbaraiya1110@gmail.com',
+    href: 'mailto:vivekbaraiya1110@gmail.com',
     id: 'contact-email-link',
   },
   {
     icon: <RiWhatsappLine size={22} />,
     label: 'WhatsApp',
-    value: '+91 98765 43210',
-    href: 'https://wa.me/919876543210',
+    value: '+91 84692 21970',
+    href: 'https://wa.me/918469221970',
     id: 'contact-wa-link',
   },
   {
     icon: <RiInstagramLine size={22} />,
     label: 'Instagram',
-    value: '@vivekbaraiya',
-    href: 'https://instagram.com/vivekbaraiya',
+    value: '@vivek_.2406',
+    href: 'https://www.instagram.com/vivek_.2406?igsh=cTR1OG91NXQxOGk2',
     id: 'contact-ig-link',
   },
 ];
@@ -48,14 +48,14 @@ const Contact = () => {
     setSending(true);
     setStatus('');
 
-    // Build WhatsApp message
+    // Build highly professional WhatsApp message
     const msg = encodeURIComponent(
-      `Hello Vivek! 👋\n\nI'm ${form.name} (${form.email}).\nProject: ${form.project || 'Not specified'}\n\n${form.message}`
+      `Hi Vivek,\n\nI recently viewed your cinematic portfolio and was very impressed by your work. I am interested in collaborating with you on an upcoming project.\n\n*Client Details*\nName: ${form.name}\nEmail: ${form.email}\nProject Type: ${form.project || 'Not specified'}\n\n*Project Requirement:*\n${form.message}\n\nLooking forward to discussing this further with you.`
     );
     try {
-      window.open(`https://wa.me/919876543210?text=${msg}`, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/918469221970?text=${msg}`, '_blank', 'noopener,noreferrer');
       setIsErr(false);
-      setStatus('✅ WhatsApp opened with your message pre-filled!');
+      setStatus('✅ WhatsApp opened with your professional message ready to send!');
       setForm({ name: '', email: '', project: '', message: '' });
     } catch {
       setIsErr(true);

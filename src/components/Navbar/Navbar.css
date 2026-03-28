@@ -56,15 +56,31 @@
 }
 
 .nav-link {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--clr-text-muted);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   transition: color 0.3s ease;
   position: relative;
+  display: inline-block;
+  padding: 0.35rem 0;
 }
-.nav-link:hover, .nav-link--active { color: var(--clr-accent); }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--clr-accent);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 2px;
+}
+.nav-link:hover { color: var(--clr-text-main); }
+.nav-link--active { color: var(--clr-accent); }
+.nav-link--active::after { width: 100%; box-shadow: 0 0 10px rgba(0, 245, 255, 0.6); }
 
 /* Actions */
 .nav-actions {

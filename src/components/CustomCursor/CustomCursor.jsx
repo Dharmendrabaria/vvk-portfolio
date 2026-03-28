@@ -3,39 +3,35 @@ import { motion, useSpring } from 'framer-motion';
 import './CustomCursor.css';
 
 const CustomCursor = () => {
-  const [hoveredText, setHoveredText] = useState('');
+  const [cursorState, setCursorState] = useState('default'); // 'default' | 'hover' | 'play'
   const [visible, setVisible] = useState(false);
 
-  const cursorX = useSpring(0, { damping: 40, stiffness: 400, mass: 0.5 });
-  const cursorY = useSpring(0, { damping: 40, stiffness: 400, mass: 0.5 });
+  const cursorX = useSpring(0, { damping: 35, stiffness: 350, mass: 0.4 });
+  const cursorY = useSpring(0, { damping: 35, stiffness: 350, mass: 0.4 });
 
   useEffect(() => {
-    // Only show custom cursor on non-touch devices
+    // Only show custom cursor on non-touch (pointer: fine) devices
     if (window.matchMedia('(pointer: coarse)').matches) return;
 
     setVisible(true);
 
-    const moveCursor = (_e) => {
-      cursorX.set(_e.clientX - 16);
-      cursorY.set(_e.clientY - 16);
+    const moveCursor = (e) => {
+      cursorX.set(e.clientX - 16);
+      cursorY.set(e.clientY - 16);
     };
 
     const handleMouseOver = (e) => {
       const target = e.target;
-      const playEl = target.closest('[data-cursor-play="true"]');
+      const playEl  = target.closest('[data-cursor-play="true"]');
       const clickEl = target.closest('a, button, [data-cursor-click="true"]');
 
-      if (playEl) {
-        setHoveredText('PLAY');
-      } else if (clickEl) {
-        setHoveredText('HOVER');
-      } else {
-        setHoveredText('');
-      }
+      if (playEl)       setCursorState('play');
+      else if (clickEl) setCursorState('hover');
+      else              setCursorState('default');
     };
 
-    window.addEventListener('mousemove', moveCursor);
-    window.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mousemove', moveCursor, { passive: true });
+    window.addEventListener('mouseover', handleMouseOver, { passive: true });
 
     return () => {
       window.removeEventListener('mousemove', moveCursor);
@@ -46,15 +42,19 @@ const CustomCursor = () => {
 
   if (!visible) return null;
 
+  const isPlay  = cursorState === 'play';
+  const isHover = cursorState === 'hover';
+
   return (
     <motion.div
-      className={`custom-cursor ${hoveredText ? 'active' : ''} ${hoveredText === 'PLAY' ? 'play-mode' : ''}`}
-      style={{
-        x: cursorX,
-        y: cursorY,
-      }}
+      className={`custom-cursor ${isHover || isPlay ? 'active' : ''} ${isPlay ? 'play-mode' : ''}`}
+      style={{ x: cursorX, y: cursorY }}
     >
-      <span className="cursor-text">{hoveredText === 'PLAY' ? 'PLAY' : ''}</span>
+      {isPlay && (
+        <span className="cursor-text">
+          ▶ PLAY
+        </span>
+      )}
     </motion.div>
   );
 };

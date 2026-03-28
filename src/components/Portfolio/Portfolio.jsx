@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { RiPlayFill } from 'react-icons/ri';
 import './Portfolio.css';
@@ -72,6 +72,70 @@ const THUMB_STYLES = {
   social:  'linear-gradient(135deg,#1a0a1a,#3d1040,rgba(255,0,255,0.15))',
 };
 
+/* ─── Parallax Card ─── */
+const ParallaxCard = ({ proj, i }) => {
+  const cardRef = useRef(null);
+  const thumbRef = useRef(null);
+  const isTouch = useRef(false);
+
+  useEffect(() => {
+    isTouch.current = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  }, []);
+
+  const handleMouseMove = useCallback((e) => {
+    if (isTouch.current || !cardRef.current || !thumbRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const xPct = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
+    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+    // Parallax: image moves opposite direction of mouse (depth effect)
+    thumbRef.current.style.transform = `translate3d(${xPct * -12}px, ${yPct * -12}px, 0) scale(1.12)`;
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    if (isTouch.current || !thumbRef.current) return;
+    thumbRef.current.style.transform = 'translate3d(0,0,0) scale(1.05)';
+  }, []);
+
+  return (
+    <motion.div
+      ref={cardRef}
+      className={`port-card ${proj.featured ? 'port-card--featured' : ''}`}
+      layout
+      initial={{ opacity: 0, scale: 0.92 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.88 }}
+      transition={{ duration: 0.4, delay: i * 0.05 }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      data-cursor-play="true"
+    >
+      {/* Thumbnail with parallax inner */}
+      <div className="port-thumb-wrap">
+        <div
+          ref={thumbRef}
+          className="port-thumb port-thumb-parallax"
+          style={{ background: THUMB_STYLES[proj.thumb] }}
+        />
+        <div className="port-overlay" />
+        <button className="port-play-btn" aria-label={`Watch ${proj.title}`}>
+          <RiPlayFill size={22} />
+        </button>
+        {proj.featured && <span className="port-badge">Featured</span>}
+      </div>
+
+      {/* Info */}
+      <div className="port-info">
+        <div className="port-cat">{proj.cat}</div>
+        <h3 className="port-title">{proj.title}</h3>
+        <p className="port-desc">{proj.desc}</p>
+        <div className="port-tags">
+          {proj.tags.map(t => <span key={t}>{t}</span>)}
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
 const Portfolio = () => {
   const [filter, setFilter] = useState('all');
   const ref = useRef(null);
@@ -111,39 +175,7 @@ const Portfolio = () => {
         <motion.div className="port-grid" layout>
           <AnimatePresence mode="popLayout">
             {filtered.map((proj, i) => (
-              <motion.div
-                key={proj.id}
-                className={`port-card ${proj.featured ? 'port-card--featured' : ''}`}
-                layout
-                initial={{ opacity:0, scale:0.92 }}
-                animate={{ opacity:1, scale:1 }}
-                exit={{ opacity:0, scale:0.88 }}
-                transition={{ duration:0.4, delay: i * 0.05 }}
-                whileHover={{ y: -8, transition: { duration: 0.25 } }}
-              >
-                {/* Thumbnail */}
-                <div className="port-thumb-wrap">
-                  <div
-                    className="port-thumb"
-                    style={{ background: THUMB_STYLES[proj.thumb] }}
-                  />
-                  <div className="port-overlay" />
-                  <button className="port-play-btn" aria-label={`Watch ${proj.title}`}>
-                    <RiPlayFill size={22} />
-                  </button>
-                  {proj.featured && <span className="port-badge">Featured</span>}
-                </div>
-
-                {/* Info */}
-                <div className="port-info">
-                  <div className="port-cat">{proj.cat}</div>
-                  <h3 className="port-title">{proj.title}</h3>
-                  <p className="port-desc">{proj.desc}</p>
-                  <div className="port-tags">
-                    {proj.tags.map(t => <span key={t}>{t}</span>)}
-                  </div>
-                </div>
-              </motion.div>
+              <ParallaxCard key={proj.id} proj={proj} i={i} />
             ))}
           </AnimatePresence>
         </motion.div>

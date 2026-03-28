@@ -78,8 +78,27 @@
   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Parallax variant — JS controls transform for mouse-tracking parallax */
+.port-thumb-parallax {
+  transform: translate3d(0, 0, 0) scale(1.05);
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 .port-card:hover .port-thumb {
   transform: scale(1.1);
+}
+
+/* On touch devices: bring play button always slightly visible */
+@media (hover: none) and (pointer: coarse) {
+  .port-play-btn {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  .port-thumb-parallax {
+    will-change: auto;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+  }
 }
 
 .port-overlay {

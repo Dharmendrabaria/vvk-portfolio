@@ -7,7 +7,9 @@ import Hero from '../components/Hero/Hero';
 import About from '../components/About/About';
 import Stats from '../components/Stats/Stats';
 import Services from '../components/Services/Services';
+import Marquee from '../components/Marquee/Marquee';
 import Portfolio from '../components/Portfolio/Portfolio';
+import ColorGradeSlider from '../components/ColorGradeSlider/ColorGradeSlider';
 import VideoShowcase from '../components/VideoShowcase/VideoShowcase';
 import Designs from '../components/Designs/Designs';
 import Experience from '../components/Experience/Experience';
@@ -17,6 +19,7 @@ import Contact from '../components/Contact/Contact';
 import Footer from '../components/Footer/Footer';
 import PWABanner from '../components/PWABanner/PWABanner';
 import BottomNav from '../components/BottomNav/BottomNav';
+import ScrollToTop from '../components/ScrollToTop/ScrollToTop';
 
 const Home = () => {
   const [loaded, setLoaded] = useState(false);
@@ -25,9 +28,8 @@ const Home = () => {
   useEffect(() => {
     if (!loaded) return;
 
-    // Only enable Lenis on non-touch (desktop) devices
     const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    if (isTouch) return; // Use native scroll on mobile (faster on iOS/Android)
+    if (isTouch) return;
 
     const lenis = new Lenis({
       duration: 1.2,
@@ -61,16 +63,29 @@ const Home = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
         >
+          {/* Hidden SVG defs for ScrollToTop progress ring gradient */}
+          <svg width="0" height="0" style={{ position: 'absolute' }}>
+            <defs>
+              <linearGradient id="sttGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stopColor="#00F5FF" />
+                <stop offset="100%" stopColor="#7D6CFF" />
+              </linearGradient>
+            </defs>
+          </svg>
+
           <Navbar />
           <main>
             <Hero />
             <About />
             <Stats />
-            <Services />
             <Portfolio />
+            <ColorGradeSlider />
             <VideoShowcase />
             <Designs />
+            <Marquee speed={35} />
+            <Services />
             <Experience />
+            <Marquee reversed speed={45} />
             <Skills />
             <Testimonials />
             <Contact />
@@ -78,6 +93,7 @@ const Home = () => {
           <Footer />
           <BottomNav />
           <PWABanner />
+          <ScrollToTop />
         </motion.div>
       )}
     </>

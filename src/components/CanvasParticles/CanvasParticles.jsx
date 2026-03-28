@@ -10,10 +10,10 @@ const CanvasParticles = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Detect mobile — skip particles entirely on small screens for performance
+    // Detect mobile — reduced particles on small screens, skip on very small
     const isMobile = window.innerWidth <= 768;
-    const isSmall  = window.innerWidth <= 480;
-    if (isSmall) return; // No particles on very small screens
+    const isSmall  = window.innerWidth <= 380;
+    if (isSmall) return; // No particles on very small phones
 
     const ctx = canvas.getContext('2d', { alpha: true });
     let animationFrameId;
@@ -29,7 +29,7 @@ const CanvasParticles = () => {
     setCanvasSize();
 
     // Mouse / touch tracking — disabled on touch devices to save CPU
-    const mouse = { x: null, y: null, radius: isMobile ? 0 : 180 };
+    const mouse = { x: null, y: null, radius: isMobile ? 0 : 250 };
     const handleMouseMove = (e) => { mouse.x = e.clientX; mouse.y = e.clientY; };
     const handleMouseLeave = () => { mouse.x = null; mouse.y = null; };
     if (!isMobile) {
@@ -38,7 +38,7 @@ const CanvasParticles = () => {
     }
 
     const shadowColor = theme === 'dark' ? '#00F5FF' : '#3b82f6';
-    const fillColor   = theme === 'dark' ? 'rgba(0,245,255,0.13)' : 'rgba(59,130,246,0.13)';
+    const fillColor   = theme === 'dark' ? 'rgba(0,245,255,0.18)' : 'rgba(59,130,246,0.15)';
 
     class Particle {
       constructor(x, y, dx, dy, radius, density) {
@@ -52,7 +52,7 @@ const CanvasParticles = () => {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
         ctx.fillStyle = fillColor;
-        ctx.shadowBlur  = isMobile ? 0 : 8;
+        ctx.shadowBlur  = isMobile ? 0 : 12;
         ctx.shadowColor = shadowColor;
         ctx.fill();
       }
@@ -67,9 +67,10 @@ const CanvasParticles = () => {
           const dY   = mouse.y - this.y;
           const dist = Math.sqrt(dX * dX + dY * dY);
           if (dist < mouse.radius) {
+            // increased force multiplier for better mouse interaction
             const force = (mouse.radius - dist) / mouse.radius;
-            this.x -= (dX / dist) * force * this.density;
-            this.y -= (dY / dist) * force * this.density;
+            this.x -= (dX / dist) * force * this.density * 1.5;
+            this.y -= (dY / dist) * force * this.density * 1.5;
           } else {
             if (this.x !== this.baseX) this.x -= (this.x - this.baseX) / 10;
             if (this.y !== this.baseY) this.y -= (this.y - this.baseY) / 10;
@@ -85,14 +86,15 @@ const CanvasParticles = () => {
     let particlesArray = [];
     const init = () => {
       particlesArray = [];
-      const count = isMobile ? 45 : 120; // Reduced from 160 for better perf
+      // Desktop: 180 particles | Mobile/tablet: 70 for good visual density without lag
+      const count = isMobile ? 70 : 180;
       for (let i = 0; i < count; i++) {
-        const radius  = Math.random() * 2 + 0.6;
+        const radius  = Math.random() * 1.8 + 0.5;
         const x       = Math.random() * (canvas.width  - radius * 2) + radius;
         const y       = Math.random() * (canvas.height - radius * 2) + radius;
-        const dx      = (Math.random() - 0.5) * (isMobile ? 0.6 : 1.0);
-        const dy      = (Math.random() - 0.5) * (isMobile ? 0.6 : 1.0);
-        const density = (Math.random() * 20) + 4;
+        const dx      = (Math.random() - 0.5) * (isMobile ? 0.5 : 0.9);
+        const dy      = (Math.random() - 0.5) * (isMobile ? 0.5 : 0.9);
+        const density = (Math.random() * 18) + 4;
         particlesArray.push(new Particle(x, y, dx, dy, radius, density));
       }
     };

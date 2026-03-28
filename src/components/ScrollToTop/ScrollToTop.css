@@ -1,0 +1,103 @@
+/* ── Scroll-To-Top Button ── */
+.stt-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 500;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(5, 5, 15, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(20px) scale(0.85);
+  transition:
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease;
+  will-change: transform, opacity;
+  pointer-events: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.stt-btn--visible {
+  opacity: 1;
+  transform: translateY(0px) scale(1);
+  pointer-events: auto;
+}
+
+.stt-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 30px rgba(0, 245, 255, 0.25), 0 0 0 1px rgba(0,245,255,0.2);
+}
+
+.stt-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* SVG ring container */
+.stt-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg); /* Start from top */
+}
+
+/* Background track */
+.stt-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 2.5;
+}
+
+/* Progress arc */
+.stt-progress {
+  fill: none;
+  stroke: url(#sttGrad);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+/* Arrow icon centred */
+.stt-arrow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-accent);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.stt-btn:hover .stt-arrow {
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+/* We inject the SVG gradient via a hidden SVG defs element */
+/* The stroke url(#sttGrad) references this */
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .stt-btn {
+    bottom: calc(64px + 1rem); /* above bottom nav */
+    right: 1rem;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stt-btn {
+    bottom: calc(64px + 0.75rem);
+    right: 0.75rem;
+    width: 44px;
+    height: 44px;
+  }
+}

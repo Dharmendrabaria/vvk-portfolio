@@ -1,10 +1,76 @@
 .hero {
-  min-height: 100dvh;
+  min-height: 100vh;
   position: relative;
   overflow: hidden;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   background: transparent;
+}
+
+/* ── Cinematic BG Slider (image carousel at low opacity) ── */
+.hero-bg-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  /* Ken-Burns slow zoom */
+  transform: scale(1.08);
+  transition:
+    opacity 1.8s ease,
+    transform 8s ease; /* Very slow — zero jank */
+  will-change: opacity, transform;
+}
+
+.hero-bg-video--active {
+  opacity: 0.22;       /* Increased opacity slightly for video */
+  transform: scale(1); /* Gentle unzoom = cinematic Ken Burns */
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(5,5,10,0.55) 0%, rgba(5,5,10,0.2) 40%, rgba(5,5,10,0.75) 100%),
+    radial-gradient(ellipse at center, transparent 35%, rgba(5,5,15,0.45) 100%);
+  pointer-events: none;
+}
+
+/* On mobile: keep slider but disable Ken Burns (GPU efficient) */
+@media (hover: none) and (pointer: coarse) {
+  .hero-bg-video {
+    transform: scale(1) !important;
+    transition: opacity 1.5s ease;
+  }
+  .hero-bg-video--active {
+    opacity: 0.16;
+  }
+}
+
+/* ── Magnetic Button: GPU-friendly transition ── */
+.magnetic-btn {
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .magnetic-btn {
+    will-change: auto;
+    transform: none !important;
+  }
 }
 
 .hero-background {
@@ -45,14 +111,13 @@
 }
 
 .hero-grid {
-  flex: 1;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: calc(var(--nav-h) + 2rem) 4rem 4rem;
-  gap: 4rem;
+  padding: calc(var(--nav-h) + 2rem) 4rem 2rem;
+  gap: 3rem;
   width: 100%;
   box-sizing: border-box;
   position: relative;
@@ -73,7 +138,7 @@
   font-family: var(--ff-mono);
   letter-spacing: 0.12em;
   color: var(--clr-text-main);
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
 }
 
 .badge-dot {
@@ -88,34 +153,53 @@
 /* Title */
 .hero-title {
   font-family: var(--ff-main);
-  font-size: clamp(3rem, 8vw, 6.5rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 0.9;
   letter-spacing: -0.04em;
   color: var(--clr-text-main);
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
   text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
 }
 
-.title-outline {
-  -webkit-text-stroke: 1px var(--clr-text-main);
+/* Line 1: ORIGINAL — gradient big */
+.title-line-1 {
+  font-size: clamp(3.2rem, 8vw, 6.5rem);
+  display: block;
+  line-height: 1;
+}
+
+/* Line 2: CINEMATIC VISION — solid white + outline combo */
+.title-line-2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  display: block;
+  line-height: 1;
+}
+
+/* VISION outline style */
+.title-outline-word {
+  -webkit-text-stroke: 2px var(--clr-text-main);
   color: transparent;
 }
 
-.title-thin {
-  font-weight: 300;
-  font-size: 0.4em;
-  vertical-align: middle;
-  letter-spacing: 0.2em;
+/* IN 4K tag */
+.title-tag {
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  font-weight: 400;
+  letter-spacing: 0.35em;
   color: var(--clr-text-muted);
+  display: block;
+  margin-top: 0.5rem;
 }
 
 .hero-subtitle {
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
   color: var(--clr-text-muted);
-  max-width: 600px;
+  max-width: 550px;
   line-height: 1.6;
-  margin-bottom: 3.5rem;
+  margin-bottom: 1.5rem;
   font-weight: 400;
 }
 
@@ -123,7 +207,7 @@
 .hero-actions {
   display: flex;
   gap: 1.5rem;
-  margin-bottom: 5rem;
+  margin-bottom: 2.5rem;
 }
 
 .btn-primary-sc {
@@ -172,7 +256,7 @@
 /* New Stats */
 .hero-stats-new {
   display: flex;
-  gap: 3rem;
+  gap: 2.5rem;
 }
 
 .stat-box-sc {
@@ -181,7 +265,7 @@
 }
 
 .stat-box-num {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 800;
   color: var(--clr-text-main);
   line-height: 1;
@@ -199,16 +283,14 @@
 .visual-container {
   position: relative;
   width: 100%;
-  max-width: 420px; /* Reduced to avoid right edge clipping */
-  margin-right: auto;
-  margin-left: 0;
-  transform: translateX(-10%); /* Bring more to left */
+  max-width: 400px; /* slightly narrower for portrait */
+  margin: 0 auto;
 }
 
 .hero-image-wrapper-new {
   position: relative;
-  aspect-ratio: 1;
-  border-radius: var(--r-lg);
+  aspect-ratio: 4 / 5; /* Changed to portrait for a more professional cinematic look */
+  border-radius: var(--r-xl); /* Increased border radius for portrait */
   transform-style: preserve-3d;
 }
 
@@ -221,6 +303,26 @@
   border: 1px solid var(--clr-border-bright);
   box-shadow: var(--shadow-premium);
   background: var(--clr-bg-2);
+}
+
+/* Ambient glow ring behind the profile card */
+.hero-card-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    rgba(0, 245, 255, 0.12) 0%,
+    rgba(125, 108, 255, 0.08) 45%,
+    transparent 70%);
+  filter: blur(30px);
+  z-index: -1;
+  pointer-events: none;
+  animation: glowPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  0%   { opacity: 0.5; transform: scale(0.95); }
+  100% { opacity: 1;   transform: scale(1.05); }
 }
 
 .hero-profile-img-new {
@@ -301,15 +403,10 @@
   .hero-actions { justify-content: center; }
   .hero-stats-new { justify-content: center; }
   .hero-badge { align-self: center; }
+  .hero-title { align-items: center; }
   .hero-content { display: flex; flex-direction: column; align-items: center; order: 1; }
   .hero-visual { display: flex; justify-content: center; margin-top: 2rem; order: 2; }
-  .tag-left { left: 0; top: -10%; }
-  .tag-right { right: 0; bottom: -10%; }
-  .visual-container {
-    transform: none;
-    margin: 0 auto;
-    max-width: 360px;
-  }
+  .visual-container { transform: none; margin: 0 auto; max-width: 360px; }
 }
 
 @media (max-width: 768px) {
@@ -317,57 +414,69 @@
     padding: calc(var(--nav-h) + 1.5rem) 1.25rem 3rem;
     gap: 2.5rem;
   }
-  .hero-title {
-    font-size: clamp(2.5rem, 10vw, 4rem);
-  }
-  .hero-subtitle {
-    font-size: 1rem;
-  }
+  .title-line-1 { font-size: clamp(2.4rem, 11vw, 3.8rem); }
+  .title-line-2 { font-size: clamp(1.5rem, 7vw, 2.5rem); }
+  .title-tag    { font-size: 0.7rem; }
+  .hero-subtitle { font-size: 0.95rem; }
   .hero-actions {
     flex-direction: column;
     align-items: center;
     gap: 1rem;
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
   }
   .btn-primary-sc,
   .btn-outline-sc {
     width: 100%;
-    max-width: 320px;
+    max-width: 300px;
     justify-content: center;
     padding: 1rem 2rem;
   }
-  .hero-stats-new {
-    gap: 2rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .visual-container {
-    max-width: 300px;
-  }
-  .hero-floating-tag {
-    display: none; /* hide floating tags on mobile to avoid overflow */
-  }
+  .hero-stats-new { gap: 2rem; flex-wrap: wrap; justify-content: center; }
+  .visual-container { max-width: 300px; }
+  .hero-floating-tag { display: none; }
 }
 
 @media (max-width: 480px) {
   .hero-grid {
-    padding: calc(var(--nav-h) + 1rem) 1rem 2.5rem;
+    padding: calc(var(--nav-h) + 0.75rem) 1rem 2rem;
   }
-  .hero-title {
-    font-size: clamp(2rem, 12vw, 3rem);
-    margin-bottom: 1.25rem;
-  }
-  .hero-subtitle {
-    font-size: 0.92rem;
-    margin-bottom: 2.5rem;
-  }
-  .hero-stats-new {
-    gap: 1.5rem;
-  }
-  .stat-box-num {
-    font-size: 2rem;
-  }
-  .visual-container {
-    max-width: 260px;
-  }
+  .title-line-1 { font-size: clamp(2rem, 12vw, 3rem); }
+  .title-line-2 { font-size: clamp(1.2rem, 8vw, 1.8rem); }
+  .title-tag    { font-size: 0.62rem; margin-top: 0.4rem; }
+  .hero-title   { margin-bottom: 1rem; }
+  .hero-subtitle { font-size: 0.88rem; margin-bottom: 2rem; }
+  .hero-stats-new { gap: 1.5rem; }
+  .stat-box-num   { font-size: 1.8rem; }
+  .visual-container { max-width: 250px; }
+}
+
+/* ── Scroll hint ── */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 5;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--clr-accent), transparent);
+}
+
+.scroll-text {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--clr-text-muted);
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .scroll-hint { display: none; }
 }

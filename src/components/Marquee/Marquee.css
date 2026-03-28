@@ -1,0 +1,109 @@
+/* ──────────────────────────────────────────
+   INFINITE MARQUEE / SCROLLING TICKER
+   100% CSS-powered, GPU-accelerated translate3d
+────────────────────────────────────────── */
+.marquee-section {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+  background: rgba(0, 245, 255, 0.02);
+  z-index: 2;
+}
+
+/* Fade edges */
+.marquee-blur {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12%;
+  z-index: 3;
+  pointer-events: none;
+}
+.marquee-blur-left {
+  left: 0;
+  background: linear-gradient(to right, var(--clr-bg) 0%, transparent 100%);
+}
+.marquee-blur-right {
+  right: 0;
+  background: linear-gradient(to left, var(--clr-bg) 0%, transparent 100%);
+}
+
+/* Track */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: marqueeScroll 40s linear infinite;
+  will-change: transform;
+  transform: translate3d(0, 0, 0); /* GPU layer */
+}
+
+.marquee-track--reversed {
+  animation: marqueeScrollReversed 40s linear infinite;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0 2.5rem;
+  font-family: var(--ff-main);
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.marquee-item:hover {
+  color: var(--clr-accent);
+}
+
+.marquee-dot {
+  font-size: 0.4em;
+  color: var(--clr-accent);
+  opacity: 0.7;
+}
+
+/* Keyframes — only translate, pure GPU */
+@keyframes marqueeScroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marqueeScrollReversed {
+  from { transform: translate3d(-50%, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+
+/* Pause on hover (desktop only) */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-section:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Mobile: slightly faster, reduced side fade */
+@media (max-width: 768px) {
+  .marquee-track {
+    animation-duration: 30s;
+  }
+  .marquee-blur {
+    width: 8%;
+  }
+  .marquee-item {
+    padding: 0 1.5rem;
+    gap: 0.75rem;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

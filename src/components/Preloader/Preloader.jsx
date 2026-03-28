@@ -2,102 +2,136 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './Preloader.css';
 
-const VIVEK   = 'VIVEK';
-const BARAIYA = 'BARAIYA';
-
 const Preloader = ({ onComplete }) => {
   const [phase, setPhase] = useState(0);
+  // phase 0=init, 1=line draws, 2=VIVEK, 3=BARAIYA, 4=role, 5=bar-fills, 6=done
 
   useEffect(() => {
-    // Phase 1 (100ms):  VIVEK letters appear
-    const t1 = setTimeout(() => setPhase(1), 100);
-    // Phase 2 (400ms):  BARAIYA letters appear
-    const t2 = setTimeout(() => setPhase(2), 400);
-    // Phase 3 (800ms): Divider line draws in
-    const t3 = setTimeout(() => setPhase(3), 800);
-    // Phase 4 (1100ms): Tagline fades in
-    const t4 = setTimeout(() => setPhase(4), 1100);
-    // Exit  (1600ms): Page content revealed
-    const t5 = setTimeout(() => onComplete(), 1600);
-    return () => {
-      clearTimeout(t1); clearTimeout(t2);
-      clearTimeout(t3); clearTimeout(t4); clearTimeout(t5);
-    };
+    const t1 = setTimeout(() => setPhase(1), 200);   // grid line
+    const t2 = setTimeout(() => setPhase(2), 500);   // VIVEK
+    const t3 = setTimeout(() => setPhase(3), 900);   // BARAIYA
+    const t4 = setTimeout(() => setPhase(4), 1300);  // role text
+    const t5 = setTimeout(() => setPhase(5), 1600);  // progress bar
+    const t6 = setTimeout(() => onComplete(), 2200); // exit
+    return () => { [t1,t2,t3,t4,t5,t6].forEach(clearTimeout); };
   }, [onComplete]);
+
+  const VIVEK   = 'VIVEK';
+  const BARAIYA = 'BARAIYA';
 
   return (
     <AnimatePresence>
       <motion.div
-        className="vb-preloader"
         key="preloader"
+        className="vb-preloader"
         initial={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.8, ease: 'easeInOut' }}
+        exit={{ opacity: 0, scale: 1.04 }}
+        transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
       >
-        {/* Background atmosphere */}
+        {/* Atmospheric glows */}
         <div className="vb-bg-glow" />
-        <div className="vb-beam vb-beam--left" />
-        <div className="vb-beam vb-beam--right" />
+        <div className="vb-atm-1" />
+        <div className="vb-atm-2" />
+        <div className="vb-atm-3" />
+
+        {/* Film-strip sides */}
+        <div className="vb-film-left">
+          {Array.from({ length: 14 }).map((_, i) => <div key={i} className="vb-film-hole" />)}
+        </div>
+        <div className="vb-film-right">
+          {Array.from({ length: 14 }).map((_, i) => <div key={i} className="vb-film-hole" />)}
+        </div>
 
         {/* Centre stage */}
         <div className="vb-stage">
+          {/* Top bar — draws in */}
+          <motion.div
+            className="vb-top-bar"
+            initial={{ scaleX: 0 }}
+            animate={phase >= 1 ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+          />
+
           <h1 className="vb-title" aria-label="VIVEK BARAIYA">
-            {/* Word 1 — VIVEK */}
+            {/* VIVEK */}
             <span className="vb-word">
-              {VIVEK.split('').map((char, i) => (
+              {VIVEK.split('').map((ch, i) => (
                 <motion.span
                   key={`v-${i}`}
-                  initial={{ opacity: 0, y: 22, filter: 'blur(10px)' }}
-                  animate={phase >= 1
-                    ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-                    : {}}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={phase >= 2 ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: i * 0.07, duration: 0.55, ease: 'easeOut' }}
                 >
-                  {char}
+                  {ch}
                 </motion.span>
               ))}
             </span>
 
-            {/* Space */}
-            <span className="vb-name-space" aria-hidden="true">&nbsp;</span>
+            <span className="vb-space" aria-hidden="true">&nbsp;</span>
 
-            {/* Word 2 — BARAIYA */}
-            <span className="vb-word">
-              {BARAIYA.split('').map((char, i) => (
+            {/* BARAIYA — gradient */}
+            <span className="vb-word vb-word--accent">
+              {BARAIYA.split('').map((ch, i) => (
                 <motion.span
                   key={`b-${i}`}
-                  initial={{ opacity: 0, y: 22, filter: 'blur(10px)' }}
-                  animate={phase >= 2
-                    ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-                    : {}}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={phase >= 3 ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: i * 0.06, duration: 0.55, ease: 'easeOut' }}
                 >
-                  {char}
+                  {ch}
                 </motion.span>
               ))}
             </span>
           </h1>
 
-          {/* Animated divider line */}
-          <motion.div
-            className="vb-divider"
-            initial={{ scaleX: 0 }}
-            animate={phase >= 3 ? { scaleX: 1 } : {}}
-            transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
-          />
+          {/* Divider */}
+          <div className="vb-divider-wrap">
+            <motion.div
+              className="vb-divider"
+              initial={{ scaleX: 0 }}
+              animate={phase >= 3 ? { scaleX: 1 } : {}}
+              transition={{ duration: 0.65, ease: [0.4, 0, 0.2, 1] }}
+            />
+          </div>
 
-          {/* Tagline */}
+          {/* Role subtitle */}
           <motion.p
             className="vb-subtitle"
-            initial={{ opacity: 0, letterSpacing: '0.5em' }}
-            animate={phase >= 4
-              ? { opacity: 1, letterSpacing: '0.2em' }
-              : {}}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={phase >= 4 ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
           >
             Video Editor &amp; Motion Graphics Designer
           </motion.p>
+
+          {/* Animated loading pills */}
+          <motion.div
+            className="vb-pills"
+            initial={{ opacity: 0 }}
+            animate={phase >= 5 ? { opacity: 1 } : {}}
+            transition={{ duration: 0.4 }}
+          >
+            {['DaVinci Resolve', 'After Effects', 'Premiere Pro'].map((tool, i) => (
+              <motion.span
+                key={tool}
+                className="vb-pill"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={phase >= 5 ? { opacity: 1, scale: 1 } : {}}
+                transition={{ delay: i * 0.12, duration: 0.4 }}
+              >
+                {tool}
+              </motion.span>
+            ))}
+          </motion.div>
         </div>
+
+        {/* Bottom progress bar */}
+        <motion.div
+          className="vb-progress"
+          initial={{ scaleX: 0 }}
+          animate={phase >= 1 ? { scaleX: 1 } : {}}
+          transition={{ duration: 1.8, ease: 'easeInOut' }}
+        />
       </motion.div>
     </AnimatePresence>
   );

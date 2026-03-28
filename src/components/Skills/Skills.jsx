@@ -16,13 +16,12 @@ import {
 import './Skills.css';
 
 const SKILLS = [
-  { name: 'Premiere Pro', icon: RiVideoFill, color: '#9999FF' },
-  { name: 'After Effects', icon: RiMagicLine, color: '#9999FF' },
-  { name: 'CapCut', icon: RiFilmFill, color: '#FFFFFF' },
-  { name: 'Photoshop', icon: DiPhotoshop, color: '#31A8FF' },
-  { name: 'Illustrator', icon: DiIllustrator, color: '#FF9A00' },
-  { name: 'Canva', icon: SiCanva, color: '#00C4CC' },
-  { name: 'Design', icon: RiPencilRuler2Line, color: '#FF6C5C' },
+  { name: 'Premiere Pro', category: 'Video Editing', icon: RiVideoFill, color: '#9999FF' },
+  { name: 'After Effects', category: 'Motion Graphics', icon: RiMagicLine, color: '#CF99FF' },
+  { name: 'DaVinci Resolve', category: 'Color Grading', icon: RiFilmFill, color: '#FF5C5C' },
+  { name: 'Photoshop', category: 'Photo Editing', icon: DiPhotoshop, color: '#31A8FF' },
+  { name: 'Illustrator', category: 'Vector Art', icon: DiIllustrator, color: '#FF9A00' },
+  { name: 'Canva', category: 'Layout Design', icon: SiCanva, color: '#00C4CC' },
 ];
 
 const Skills = () => {
@@ -54,19 +53,21 @@ const Skills = () => {
             <motion.div
               key={skill.name}
               className="skill-card"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={inView ? { opacity: 1, scale: 1 } : {}}
+              style={{ '--skill-accent': skill.color }}
+              initial={{ opacity: 0, x: -20 }}
+              animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.15 + _i * 0.1 }}
-              whileHover={{ y: -8, scale: 1.05, transition: { duration: 0.2 } }}
+              whileHover={{ scale: 1.02, x: 5, transition: { duration: 0.2 } }}
               data-cursor-click="true"
             >
-              <div 
-                className="skill-icon" 
-                style={{ color: skill.color, textShadow: `0 0 20px ${skill.color}55` }}
-              >
-                <skill.icon size={64} />
+              <div className="skill-icon-wrap" style={{ color: skill.color }}>
+                <skill.icon size={36} />
               </div>
-              <h3 className="skill-name">{skill.name}</h3>
+              <div className="skill-info">
+                <h3 className="skill-name">{skill.name}</h3>
+                <p className="skill-cat">{skill.category}</p>
+              </div>
+              <div className="skill-track-line" />
             </motion.div>
           ))}
         </div>

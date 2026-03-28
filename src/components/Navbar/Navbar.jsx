@@ -113,9 +113,9 @@ const Navbar = () => {
               ))}
             </ul>
             <div className="mobile-menu-footer">
-              <a href="mailto:vivekbaraiya@gmail.com" className="mob-social">Email</a>
-              <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="mob-social">WhatsApp</a>
-              <a href="https://instagram.com/vivekbaraiya" target="_blank" rel="noopener noreferrer" className="mob-social">Instagram</a>
+              <a href="mailto:vivekbaraiya1110@gmail.com" className="mob-social">Email</a>
+              <a href="https://wa.me/918469221970" target="_blank" rel="noopener noreferrer" className="mob-social">WhatsApp</a>
+              <a href="https://www.instagram.com/vivek_.2406?igsh=cTR1OG91NXQxOGk2" target="_blank" rel="noopener noreferrer" className="mob-social">Instagram</a>
             </div>
           </motion.div>
         )}
